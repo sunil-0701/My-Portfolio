@@ -6,6 +6,10 @@ import { SITE } from '../../config/site'
 const MASK =
   'radial-gradient(ellipse 60% 78% at 52% 54%, #000 36%, rgba(0,0,0,0.8) 58%, transparent 83%)'
 
+// Fades the photo to nothing before the layer's right edge, so no seam shows
+// against the textured background beyond it.
+const EDGE_FADE = 'linear-gradient(to right, #000 74%, transparent 100%)'
+
 export default function HeroPortrait({ ready = true }) {
   const [failed, setFailed] = useState(false)
   const reduceMotion = useReducedMotion()
@@ -41,7 +45,12 @@ export default function HeroPortrait({ ready = true }) {
           decoding="async"
           onError={() => setFailed(true)}
           className="h-full w-full object-cover object-[52%_20%] opacity-15 md:opacity-85 lg:opacity-100"
-          style={{ maskImage: MASK, WebkitMaskImage: MASK }}
+          style={{
+            maskImage: `${MASK}, ${EDGE_FADE}`,
+            WebkitMaskImage: `${MASK}, ${EDGE_FADE}`,
+            maskComposite: 'intersect',
+            WebkitMaskComposite: 'source-in',
+          }}
         />}
       </div>
 
@@ -51,14 +60,6 @@ export default function HeroPortrait({ ready = true }) {
         style={{
           background:
             'radial-gradient(circle at 58% 30%, rgba(255,255,255,0.13), transparent 42%)',
-        }}
-      />
-
-      <div
-        aria-hidden="true"
-        className="absolute inset-y-0 right-0 w-[18%]"
-        style={{
-          background: 'linear-gradient(to left, #0b0c0a 0%, rgba(11,12,10,0.55) 45%, transparent 100%)',
         }}
       />
 
