@@ -3,7 +3,7 @@ import { useInView, useReducedMotion } from 'framer-motion'
 
 const WIDTH = 520
 const HEIGHT = 88
-const ROW_GAP = 3
+const ROW_GAP = 4.5
 
 function contourPath(row, time, pointer, energy) {
   const points = []
