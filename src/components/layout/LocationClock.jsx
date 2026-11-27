@@ -3,7 +3,11 @@ import { SITE } from '../../config/site'
 import usePageVisible from '../../hooks/usePageVisible'
 
 const cities = ['Bengaluru', 'Coimbatore', 'Bangalore', 'Bengaluru']
-const clock = new Intl.DateTimeFormat('en-GB', {
+// Width of each city in the monospace face, including its letter-spacing.
+const cityWidths = Object.fromEntries(
+  cities.map((city, index) => [`--city-width-${index}`, `calc(${city.length} * (1ch + 0.12em))`]),
+)
+const clock =new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Kolkata',
   hour: '2-digit',
   minute: '2-digit',
@@ -29,7 +33,8 @@ export default function LocationClock({ ready = true }) {
     >
       <span className="sr-only">{SITE.location}</span>
       <span aria-hidden="true" className="inline-flex shrink-0 items-center">
-        <span className="block h-[1.5em] overflow-hidden">
+        {/* The monospace window resizes to each city, so ", IN" stays attached to the name. */}
+        <span className="location-window block h-[1.5em] overflow-hidden" style={cityWidths}>
           <span className="location-track flex flex-col">
             {cities.map((city, index) => (
               <span key={`${city}-${index}`} className="block h-[1.5em] shrink-0 whitespace-nowrap leading-[1.5]">
