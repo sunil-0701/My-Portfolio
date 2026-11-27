@@ -5,15 +5,17 @@ import HeroContent from '../components/hero/HeroContent'
 import HeroLinework from '../components/hero/HeroLinework'
 import { SITE } from '../config/site'
 import ExternalLink from '../components/ui/ExternalLink'
+import usePageVisible from '../hooks/usePageVisible'
 
 export default function Landing({ ready = true }) {
+  const pageVisible = usePageVisible()
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
       className="relative min-h-dvh w-full overflow-hidden bg-ink text-paper"
     >
-      <HeroBackground />
+      <HeroBackground active={ready && pageVisible} />
       <HeroPortrait ready={ready} />
 
       <HeroLinework ready={ready} />

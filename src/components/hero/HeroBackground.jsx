@@ -1,4 +1,6 @@
-export default function HeroBackground() {
+import HeroContours from './HeroContours'
+
+export default function HeroBackground({ active = true }) {
   return (
     <div
       aria-hidden="true"
@@ -6,6 +8,7 @@ export default function HeroBackground() {
     >
       <div className="absolute inset-x-0 top-[22%] h-px bg-paper/[0.025]" />
       <div className="absolute inset-x-0 bottom-[18%] h-px bg-paper/[0.025]" />
+      <HeroContours active={active} />
     </div>
   )
 }
