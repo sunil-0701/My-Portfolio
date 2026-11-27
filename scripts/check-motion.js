@@ -58,7 +58,7 @@ try {
     }).length,
     unexpectedLoops: document.getAnimations().filter((animation) =>
       animation.effect.getTiming().iterations === Infinity &&
-      !animation.effect.target.matches('.name-period, .hero-linework-scan, .hero-detail-dot, .location-track, .hero-role-track'),
+      !animation.effect.target.matches('.name-period, .hero-linework-scan, .hero-detail-dot, .location-track, .location-window, .hero-role-track'),
     ).length,
     nativeScroll: getComputedStyle(document.documentElement).scrollBehavior === 'auto',
   }))
