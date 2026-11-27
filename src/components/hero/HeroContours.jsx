@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { useInView, useReducedMotion } from 'framer-motion'
 
+const WIDTH = 520
+const HEIGHT = 88
+
 function contourPath(row, time, pointer, energy) {
   const points = []
-  for (let x = 0; x <= 520; x += 8) {
-    const edge = Math.sin((x / 520) * Math.PI)
+  for (let x = 0; x <= WIDTH; x += 8) {
+    const edge = Math.sin((x / WIDTH) * Math.PI)
     const flow = Math.sin(x * 0.009 + time * 0.00022 + row * 0.14) * 11
     const proximity = Math.exp(-Math.pow((x - pointer.x) / 90, 2))
     const bend = ((pointer.y - 44) * 0.28 + Math.sin(row * 0.7 + time * 0.001) * 3) * proximity * energy
@@ -14,8 +17,9 @@ function contourPath(row, time, pointer, energy) {
   return points.join(' ')
 }
 
-const restingPointer = { x: 260, y: 44, active: false }
+const restingPointer = { x: WIDTH / 2, y: 44, active: false }
 
+// Full-bleed contour lines that run across the hero behind the portrait.
 export default function HeroContours({ active = true }) {
   const containerRef = useRef(null)
   const pathsRef = useRef([])
@@ -57,23 +61,37 @@ export default function HeroContours({ active = true }) {
     return () => cancelAnimationFrame(frame)
   }, [active, reduceMotion, inView])
 
+  // The layer sits behind the content, so follow the pointer at window level.
+  useEffect(() => {
+    if (reduceMotion) return
+    const follow = (event) => {
+      if (event.pointerType === 'touch') return
+      const bounds = containerRef.current?.getBoundingClientRect()
+      if (!bounds || !bounds.width || !bounds.height) return
+      const inside = event.clientX >= bounds.left && event.clientX <= bounds.right &&
+        event.clientY >= bounds.top && event.clientY <= bounds.bottom
+      pointerRef.current = {
+        x: ((event.clientX - bounds.left) / bounds.width) * WIDTH,
+        y: ((event.clientY - bounds.top) / bounds.height) * HEIGHT,
+        active: inside,
+      }
+    }
+    const release = () => { pointerRef.current.active = false }
+    window.addEventListener('pointermove', follow, { passive: true })
+    document.documentElement.addEventListener('pointerleave', release)
+    return () => {
+      window.removeEventListener('pointermove', follow)
+      document.documentElement.removeEventListener('pointerleave', release)
+    }
+  }, [reduceMotion])
+
   return (
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="h-20 w-full max-w-[28rem] text-paper"
-      onPointerMove={(event) => {
-        if (reduceMotion || event.pointerType === 'touch') return
-        const bounds = event.currentTarget.getBoundingClientRect()
-        pointerRef.current = {
-          x: ((event.clientX - bounds.left) / bounds.width) * 520,
-          y: ((event.clientY - bounds.top) / bounds.height) * 88,
-          active: true,
-        }
-      }}
-      onPointerLeave={() => { pointerRef.current.active = false }}
+      className="hero-contours pointer-events-none absolute inset-x-0 top-[38%] h-[clamp(12rem,34vh,22rem)] text-paper"
     >
-      <svg viewBox="0 0 520 88" preserveAspectRatio="none" className="h-full w-full" fill="none">
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className="h-full w-full" fill="none">
         {Array.from({ length: 7 }, (_, row) => (
           <path
             key={row}
@@ -81,7 +99,7 @@ export default function HeroContours({ active = true }) {
             d={contourPath(row, 0, restingPointer, 0)}
             stroke="currentColor"
             strokeWidth="0.75"
-            strokeOpacity={0.5 - Math.abs(row - 3) * 0.11}
+            strokeOpacity={0.4 - Math.abs(row - 3) * 0.09}
             vectorEffect="non-scaling-stroke"
           />
         ))}
