@@ -2,7 +2,6 @@ import { motion } from 'framer-motion'
 import Button, { ArrowRight } from '../ui/Button'
 import ConnectionNotice from '../ConnectionNotice'
 import HeroRoles from './HeroRoles'
-import HeroPlayground from './HeroPlayground'
 import usePageVisible from '../../hooks/usePageVisible'
 import { SITE } from '../../config/site'
 
@@ -69,13 +68,9 @@ export default function HeroContent({ ready = true }) {
 
       <motion.div
         variants={rise}
-        className="my-6 font-mono text-[0.65rem] uppercase tracking-[0.06em] sm:text-[0.8rem]"
+        className="mt-6 mb-9 font-mono xl:mb-10 text-[0.65rem] uppercase tracking-[0.06em] sm:text-[0.8rem]"
       >
         <HeroRoles ready={ready} active={ready && pageVisible} />
-      </motion.div>
-
-      <motion.div variants={rise} className="mb-9 xl:mb-10">
-        <HeroPlayground active={ready && pageVisible} />
       </motion.div>
 
       <motion.div variants={rise} className="flex flex-col items-stretch gap-4 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center lg:gap-6">
