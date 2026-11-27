@@ -3,6 +3,7 @@ import { useInView, useReducedMotion } from 'framer-motion'
 
 const WIDTH = 520
 const HEIGHT = 88
+const ROW_GAP = 3
 
 function contourPath(row, time, pointer, energy) {
   const points = []
@@ -11,7 +12,7 @@ function contourPath(row, time, pointer, energy) {
     const flow = Math.sin(x * 0.009 + time * 0.00022 + row * 0.14) * 11
     const proximity = Math.exp(-Math.pow((x - pointer.x) / 90, 2))
     const bend = ((pointer.y - 44) * 0.28 + Math.sin(row * 0.7 + time * 0.001) * 3) * proximity * energy
-    const y = 44 + (row - 3) * 6 + (flow + bend) * edge
+    const y = 44 + (row - 3) * ROW_GAP + (flow + bend) * edge
     points.push(`${x === 0 ? 'M' : 'L'}${x},${y.toFixed(2)}`)
   }
   return points.join(' ')
