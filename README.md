@@ -101,9 +101,9 @@ Additional recovery and contact features:
   that any particular external service is reachable.
 - Numbered navigation keeps accessible section names without visible hover labels.
 
-The hero's Play control loads a small Canvas Dino runner only when opened. Closing
-it restores the contours. The best score is saved on the visitor's device, not a
-shared leaderboard; no backend, game engine, or external service is required.
+Flowing contour lines run the full width of the hero, behind the portrait, and bend
+gently toward the pointer. They pause in hidden tabs and stay still under
+reduced motion; they are hidden in print.
 
 ## Manual review (no automatic runs)
 
@@ -113,9 +113,9 @@ fallback. Rendering recovery can be exercised in development with a deliberately
 throwing child component. Do not trigger Actions or local suites unless wanted;
 pushes alone leave the manual-only workflow idle.
 
-Detailed opt-in review guides are in [recovery and navigation](docs/recovery-review.md)
-and [the Dino playground](docs/game-review.md). Added regression checks are not
-evidence of passing results: execute them only when explicitly authorized.
+A detailed opt-in review guide is in [recovery and navigation](docs/recovery-review.md).
+Added regression checks are not evidence of passing results: execute them only
+when explicitly authorized.
 
 ### Section review checklist
 
