@@ -46,7 +46,7 @@ export default function CopyEmail() {
   }
 
   return (
-    <div className="copy-email mt-4 text-[0.65rem] text-muted">
+    <div className="copy-email mt-4 text-[0.7rem] text-muted">
       <button type="button" onClick={copy} aria-busy={busy} aria-disabled={busy} aria-describedby={feedbackId} className="min-h-11 px-2 underline underline-offset-4 hover:text-paper aria-disabled:opacity-50">
         {busy ? 'Copying…' : 'Copy email address'}
       </button>
