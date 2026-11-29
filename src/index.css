@@ -457,6 +457,10 @@ html, body {
 }
 
 @media (forced-colors: active) {
+  .hero-contours {
+    display: none;
+  }
+
   .technical-surface, .technical-surface::after {
     background: none;
     border: 0;
