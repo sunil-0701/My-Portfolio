@@ -90,7 +90,7 @@ export default function HeroContours({ active = true }) {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="hero-contours pointer-events-none absolute inset-x-0 top-[38%] h-[clamp(12rem,34vh,22rem)] text-paper"
+      className="hero-contours pointer-events-none [contain:layout_paint] absolute inset-x-0 top-[38%] h-[clamp(12rem,34vh,22rem)] text-paper"
     >
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className="h-full w-full" fill="none">
         {Array.from({ length: 7 }, (_, row) => (
