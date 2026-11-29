@@ -427,6 +427,10 @@ html, body {
   text-wrap: balance;
 }
 
+.section-heading:hover + .section-permalink {
+  color: var(--color-paper);
+}
+
 .content-section :where(p, dd, a, h3) {
   overflow-wrap: anywhere;
 }
