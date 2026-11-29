@@ -21,9 +21,13 @@ export default function LocationClock({ ready = true }) {
 
   useEffect(() => {
     if (!ready || !pageVisible) return
-    setNow(new Date())
-    const interval = setInterval(() => setNow(new Date()), 1000)
-    return () => clearInterval(interval)
+    const tick = () => setNow(new Date())
+    const refresh = setTimeout(tick, 0)
+    const interval = setInterval(tick, 1000)
+    return () => {
+      clearTimeout(refresh)
+      clearInterval(interval)
+    }
   }, [ready, pageVisible])
 
   return (
