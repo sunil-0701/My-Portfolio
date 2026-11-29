@@ -26,6 +26,7 @@
 html {
   scroll-behavior: auto;
   scrollbar-gutter: stable;
+  scrollbar-color: var(--color-faint) var(--color-ink);
 }
 
 html, body {
