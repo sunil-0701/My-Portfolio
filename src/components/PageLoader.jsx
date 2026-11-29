@@ -174,7 +174,7 @@ export default function PageLoader({ onDone }) {
           className="absolute inset-0"
           style={{ transform: reduceMotion ? 'translateX(0%)' : 'translateX(-100%)' }}
         >
-          <span className="absolute right-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-signal shadow-[0_0_14px_4px_rgba(143,179,163,0.5)]" />
+          <span className="absolute right-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-signal shadow-[0_0_14px_4px_color-mix(in_srgb,var(--color-signal)_50%,transparent)]" />
         </div>
       </div>
     </motion.div>
