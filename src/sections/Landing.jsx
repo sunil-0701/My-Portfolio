@@ -25,7 +25,7 @@ export default function Landing({ ready = true }) {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[var(--z-behind)] h-[42%]"
         style={{
           background:
-            'radial-gradient(ellipse 120% 100% at 62% 125%, #0b0c0a 25%, rgba(11,12,10,0.6) 55%, transparent 82%)',
+            'radial-gradient(ellipse 120% 100% at 62% 125%, var(--color-ink) 25%, color-mix(in srgb, var(--color-ink) 60%, transparent) 55%, transparent 82%)',
         }}
       />
 
