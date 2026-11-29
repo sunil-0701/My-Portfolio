@@ -42,6 +42,13 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
+@media (prefers-contrast: more) {
+  :root {
+    --color-muted: #d0cfc3;
+    --color-faint: #b4b5a7;
+  }
+}
+
 ::selection {
   background: rgba(240, 240, 238, 0.16);
   color: var(--color-paper);
