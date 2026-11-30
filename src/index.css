@@ -41,6 +41,10 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+a, button {
+  -webkit-tap-highlight-color: rgb(231 229 217 / 0.12);
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
 }
