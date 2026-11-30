@@ -565,6 +565,10 @@ a, button {
     break-inside: avoid;
   }
 
+  .content-section li {
+    break-inside: avoid;
+  }
+
   .content-section a[href^="https:"]::after {
     content: ' (' attr(href) ')';
     font-size: 8pt;
