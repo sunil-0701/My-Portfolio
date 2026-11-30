@@ -11,7 +11,7 @@ function NavItem({ section, isActive, onNavigate, number }) {
   const mobileStyle = number ? '' : `w-full border-l-2 px-3 hover:bg-ink-3 focus-visible:bg-ink-3 ${isActive ? 'border-paper bg-ink-2' : 'border-transparent'}`
   const content = number ? (
     <>
-      <span aria-hidden="true" className={`px-0.5 ${isActive ? 'bg-paper text-ink' : ''}`}>{number}</span>
+      <span aria-hidden="true" className={`px-0.5 ${isActive ? 'bg-paper text-ink' : 'transition-colors duration-150 group-hover:bg-paper/10 group-focus-visible:bg-paper/10'}`}>{number}</span>
       <span className="sr-only">{section.label}</span>
     </>
   ) : section.label
