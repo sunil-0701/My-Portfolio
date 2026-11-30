@@ -47,7 +47,7 @@ export default function CopyEmail() {
 
   return (
     <div className="copy-email mt-4 text-[0.7rem] text-muted">
-      <button type="button" onClick={copy} aria-busy={busy} aria-disabled={busy} aria-describedby={feedbackId} className="min-h-11 px-2 underline underline-offset-4 hover:text-paper aria-disabled:opacity-50">
+      <button type="button" onClick={copy} aria-busy={busy} aria-disabled={busy} aria-describedby={feedbackId} className="min-h-11 px-2 underline underline-offset-4 hover:text-paper focus-visible:text-paper aria-disabled:opacity-50">
         {busy ? 'Copying…' : 'Copy email address'}
       </button>
       <p id={feedbackId} aria-live="polite" aria-atomic="true" className={`min-h-4 break-words leading-4 ${failed ? 'text-paper' : 'text-signal'}`} data-copy-feedback>
@@ -74,8 +74,8 @@ export default function CopyEmail() {
           <button type="button" data-select-email onClick={() => {
             manualEmailRef.current?.focus({ preventScroll: true })
             manualEmailRef.current?.select()
-          }} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-paper">Select email</button>
-          <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-paper">Open email application</a>
+          }} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-paper focus-visible:text-paper">Select email</button>
+          <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-paper focus-visible:text-paper">Open email application</a>
         </div>
       </div>}
     </div>
