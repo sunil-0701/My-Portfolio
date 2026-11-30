@@ -15,7 +15,7 @@ export default function Landing({ ready = true }) {
       aria-labelledby="hero-heading"
       className="relative min-h-dvh w-full overflow-hidden bg-ink text-paper"
     >
-      <HeroBackground active={ready && pageVisible} />
+      <HeroBackground ready={ready} active={ready && pageVisible} />
       <HeroPortrait ready={ready} />
 
       <HeroLinework ready={ready} />
