@@ -153,7 +153,7 @@ export default function PageLoader({ onDone }) {
       </div>
 
       <motion.div
-        className="absolute inset-x-0 bottom-0 flex items-end justify-end px-6 pb-8 sm:px-10 lg:px-16 xl:px-20"
+        className="absolute inset-x-0 bottom-0 flex items-end justify-end px-6 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-10 lg:px-16 xl:px-20"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: reduceMotion ? 0 : 0.5 }}
