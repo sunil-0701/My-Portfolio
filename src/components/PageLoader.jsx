@@ -102,7 +102,7 @@ export default function PageLoader({ onDone }) {
       />
       <CornerTicks />
 
-      <div className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-center px-6 sm:px-10 lg:px-16 xl:px-20">
+      <div className="relative mx-auto flex h-full max-w-[1440px] flex-col justify-center pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(2.5rem,env(safe-area-inset-left))] sm:pr-[max(2.5rem,env(safe-area-inset-right))] lg:px-16 xl:px-20">
         <motion.div
           aria-hidden="true"
           className="mb-8 text-paper"
