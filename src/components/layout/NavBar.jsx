@@ -88,7 +88,7 @@ export default function NavBar({ activeLink = 'HOME', ready = true }) {
 
       <nav
         aria-label="Primary"
-        className="fixed top-[27%] left-6 z-[var(--z-nav)] hidden flex-col gap-5 border-l border-paper/20 pl-4 md:flex lg:left-[4.4%] lg:gap-7"
+        className="fixed top-[27%] left-[max(1.5rem,env(safe-area-inset-left))] z-[var(--z-nav)] hidden flex-col gap-5 border-l border-paper/20 pl-4 md:flex lg:left-[4.4%] lg:gap-7"
       >
         {SECTIONS.map((section, index) => (
           <NavItem
