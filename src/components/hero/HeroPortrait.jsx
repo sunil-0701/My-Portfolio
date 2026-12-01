@@ -42,6 +42,7 @@ export default function HeroPortrait({ ready = true }) {
           height="979"
           alt={`${SITE.name}, photographed in profile`}
           fetchPriority="high"
+          draggable="false"
           decoding="async"
           onError={() => setFailed(true)}
           className="h-full w-full object-cover object-[52%_20%] opacity-15 md:opacity-85 lg:opacity-100"
