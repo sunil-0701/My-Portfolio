@@ -43,7 +43,7 @@ export default function HeroContent({ ready = true }) {
         variants={rise}
         className="mb-4 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-paper sm:text-[0.85rem]"
       >
-        <span aria-hidden="true" className="mr-3">&gt;</span>
+        <span aria-hidden="true" className="mr-3 select-none">&gt;</span>
         {SITE.greeting}
       </motion.p>
 
