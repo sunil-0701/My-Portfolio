@@ -74,7 +74,7 @@ export default function MobileMenu({ children, onClose }) {
           onClick={(event) => {
             if (!event.defaultPrevented && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) dialogRef.current.close()
           }}
-          className="mt-8 break-all py-3 font-mono text-[0.72rem] tracking-[0.08em] text-muted hover:text-paper"
+          className="mt-8 break-all py-3 font-mono text-[0.72rem] tracking-[0.08em] text-muted hover:text-paper focus-visible:text-paper"
         >
           {SITE.email}
         </a>
