@@ -14,7 +14,7 @@ export default function Work() {
             <ul aria-label={`${project.title} technologies`} className="mb-6 flex flex-wrap gap-2">
               {project.technologies.map((technology) => <li key={technology} className="max-w-full border border-paper/15 px-3 py-2 text-xs leading-5 text-muted [overflow-wrap:anywhere] transition-colors duration-150 hover:border-paper/40 hover:text-paper">{technology}</li>)}
             </ul>
-            <ExternalLink href={project.source} className="mt-auto self-start text-xs underline underline-offset-4">View source<span className="sr-only"> for {project.title}</span></ExternalLink>
+            <ExternalLink href={project.source} className="mt-auto self-start text-xs underline decoration-paper/40 underline-offset-4 hover:decoration-current focus-visible:decoration-current">View source<span className="sr-only"> for {project.title}</span></ExternalLink>
           </article>
         ))}
       </div>
