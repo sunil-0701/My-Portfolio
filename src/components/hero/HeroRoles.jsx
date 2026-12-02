@@ -10,7 +10,7 @@ export default function HeroRoles({ ready = true, active = true }) {
       data-active={active}
     >
       <span className="sr-only">{SITE.roles.join(', ')}</span>
-      <span aria-hidden="true" className="hero-role-bracket hero-role-left absolute top-0 left-0 leading-[1.6] text-faint">[</span>
+      <span aria-hidden="true" className="hero-role-bracket hero-role-left absolute top-0 left-0 leading-[1.6] text-faint select-none">[</span>
       <span aria-hidden="true" className="hero-role-dashes pointer-events-none absolute inset-x-5 top-1/2 border-t border-dashed border-paper/30 opacity-0" />
       <span aria-hidden="true" className="hero-role-window mx-5 block h-[1.6em] overflow-hidden">
         <span className="hero-role-track flex flex-col">
@@ -21,7 +21,7 @@ export default function HeroRoles({ ready = true, active = true }) {
           ))}
         </span>
       </span>
-      <span aria-hidden="true" className="hero-role-bracket hero-role-right absolute top-0 right-0 leading-[1.6] text-faint">]</span>
+      <span aria-hidden="true" className="hero-role-bracket hero-role-right absolute top-0 right-0 leading-[1.6] text-faint select-none">]</span>
     </span>
   )
 }
