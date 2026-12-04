@@ -20,17 +20,21 @@ npm run dev
 npm run check
 ```
 
-This runs strict linting (including warnings), a production build, and all eleven
+This runs strict linting (including warnings), a production build, and all twelve
 test suites. Use `npm test` for the suites (the production suite rebuilds `dist/`),
 or run an individual suite with
 `npm run test:motion`, `test:navigation`, `test:intro`, `test:layout`,
 `test:buttons`, `test:fallback`, `test:contact`, `test:media`, `test:production`,
-`test:contact-card`, or `test:sections`.
+`test:contact-card`, `test:sections`, or `test:hero`.
 
 The tests cover the blinking name period, reduced motion, intro persistence,
 mobile focus handling, ten viewport sizes, unavailable web fonts, button
 semantics, clipboard failures, print/PDF output, high contrast, and the
-no-JavaScript fallback. Production checks serve the actual build at both `/` and
+no-JavaScript fallback. The hero suite checks that the contour lines span the
+hero behind the portrait, fade in after the intro, and hide in forced-colors
+mode; that the clock keeps ", IN" attached to each city; that decorative
+markers stay out of copied text; that higher-contrast preferences brighten
+secondary text; and that the mobile menu button shows an open state. Production checks serve the actual build at both `/` and
 `/My-Portfolio/` and verify assets and interactive navigation. GitHub Actions is
 manual-only: pushes and pull requests do not start checks. Use the Actions tab's
 Run workflow button only if you explicitly want a run.
