@@ -67,5 +67,26 @@ await withBrowser(async ({ page, browser, url }) => {
   assert.ok(new Set(clock.samples.map((sample) => sample.city)).size >= 2, 'The clock must rotate through more than one city')
   assert.ok(clock.samples.every((sample) => sample.fits), 'The city window must fit each city so ", IN" stays attached')
 
+  const copied = await page.evaluate(() => {
+    const textOf = (element) => {
+      const range = document.createRange()
+      range.selectNodeContents(element)
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      const text = selection.toString().replace(/\s+/g, ' ').trim()
+      selection.removeAllRanges()
+      return text
+    }
+    return {
+      greeting: textOf(document.querySelector('.hero-copy > p')),
+      roles: textOf(document.querySelector('.hero-roles')),
+      label: textOf(document.querySelector('#work .section-inner > p')),
+    }
+  })
+  assert.ok(!copied.greeting.startsWith('>'), 'The decorative prompt must not be copied')
+  assert.ok(!/[[\]]/.test(copied.roles), 'Role ticker brackets must not be copied')
+  assert.ok(!/\d|\/\//.test(copied.label), 'Section numbers must not be copied')
+
   console.log('Hero checks passed.')
 })
