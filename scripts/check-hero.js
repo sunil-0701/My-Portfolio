@@ -88,5 +88,12 @@ await withBrowser(async ({ page, browser, url }) => {
   assert.ok(!/[[\]]/.test(copied.roles), 'Role ticker brackets must not be copied')
   assert.ok(!/\d|\/\//.test(copied.label), 'Section numbers must not be copied')
 
+  const mutedColor = () => page.$eval('.hero-rail', (element) => getComputedStyle(element).color)
+  const regularMuted = await mutedColor()
+  await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-contrast', value: 'more' }] })
+  assert.equal(await mutedColor(), 'rgb(208, 207, 195)', 'Muted text must brighten when higher contrast is requested')
+  await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-contrast', value: 'no-preference' }] })
+  assert.equal(await mutedColor(), regularMuted, 'Muted text must return to normal without the preference')
+
   console.log('Hero checks passed.')
 })
