@@ -42,5 +42,30 @@ await withBrowser(async ({ page, browser, url }) => {
     'Decorative contours must be hidden in forced-colors mode')
   await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'none' }] })
 
+  const clock = await page.evaluate(() => {
+    const cityWindow = document.querySelector('.location-window')
+    const track = document.querySelector('.location-track')
+    const animations = [...cityWindow.getAnimations(), ...track.getAnimations()]
+    const samples = []
+    for (const time of [2000, 8000, 14000]) {
+      animations.forEach((animation) => { animation.pause(); animation.currentTime = time })
+      const frame = cityWindow.getBoundingClientRect()
+      const row = [...track.children].find((item) => {
+        const bounds = item.getBoundingClientRect()
+        return bounds.top >= frame.top - 1 && bounds.bottom <= frame.bottom + 1
+      })
+      const range = document.createRange()
+      range.selectNodeContents(row)
+      const text = range.getBoundingClientRect()
+      const suffix = cityWindow.nextElementSibling.getBoundingClientRect()
+      samples.push({ city: row.textContent.trim(), fits: Math.abs(frame.width - text.width) <= 1 && Math.abs(suffix.left - frame.right) <= 1 })
+    }
+    animations.forEach((animation) => animation.play())
+    return { animations: animations.length, samples }
+  })
+  assert.equal(clock.animations, 2, 'The city window and track must animate together')
+  assert.ok(new Set(clock.samples.map((sample) => sample.city)).size >= 2, 'The clock must rotate through more than one city')
+  assert.ok(clock.samples.every((sample) => sample.fits), 'The city window must fit each city so ", IN" stays attached')
+
   console.log('Hero checks passed.')
 })
