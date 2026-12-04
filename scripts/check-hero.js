@@ -95,5 +95,18 @@ await withBrowser(async ({ page, browser, url }) => {
   await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-contrast', value: 'no-preference' }] })
   assert.equal(await mutedColor(), regularMuted, 'Muted text must return to normal without the preference')
 
+  await page.setViewport({ width: 390, height: 844 })
+  await page.mouse.move(0, 0)
+  const triggerBackground = () => page.$eval('.mobile-menu-trigger', (element) => getComputedStyle(element).backgroundColor)
+  const closedBackground = await triggerBackground()
+  await page.$eval('.mobile-menu-trigger', (element) => element.click())
+  await page.waitForSelector('#mobile-menu[open]')
+  await new Promise((resolve) => setTimeout(resolve, 300))
+  assert.equal(await page.$eval('.mobile-menu-trigger', (element) => element.getAttribute('aria-expanded')), 'true')
+  const openBackground = await triggerBackground()
+  assert.notEqual(openBackground, closedBackground, 'The menu button must show an open state')
+  await page.keyboard.press('Escape')
+  await page.waitForFunction(() => !document.querySelector('#mobile-menu'))
+
   console.log('Hero checks passed.')
 })
