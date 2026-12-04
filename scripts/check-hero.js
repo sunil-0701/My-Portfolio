@@ -36,5 +36,11 @@ await withBrowser(async ({ page, browser, url }) => {
   await intro.waitForFunction(() => getComputedStyle(document.querySelector('.hero-contours')).opacity === '1', { timeout: 5000 })
   await introContext.close()
 
+  const client = await page.createCDPSession()
+  await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] })
+  assert.equal(await page.$eval('.hero-contours', (element) => getComputedStyle(element).display), 'none',
+    'Decorative contours must be hidden in forced-colors mode')
+  await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'none' }] })
+
   console.log('Hero checks passed.')
 })
