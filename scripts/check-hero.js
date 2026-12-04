@@ -25,5 +25,16 @@ await withBrowser(async ({ page, browser, url }) => {
   assert.deepEqual(layer, { fullWidth: true, insideBackground: true, paintedBeforePortrait: true, decorative: true, lines: 7 },
     'Contour lines must span the hero behind the portrait as a decorative layer')
 
+  const introContext = await browser.createBrowserContext()
+  const intro = await introContext.newPage()
+  await intro.setViewport({ width: 1366, height: 768 })
+  await intro.goto(url, { waitUntil: 'domcontentloaded' })
+  await intro.waitForSelector('[role="status"][aria-label="Loading"]')
+  assert.equal(await intro.$eval('.hero-contours', (element) => getComputedStyle(element).opacity), '0',
+    'Contours must stay hidden while the intro is visible')
+  await waitForReady(intro)
+  await intro.waitForFunction(() => getComputedStyle(document.querySelector('.hero-contours')).opacity === '1', { timeout: 5000 })
+  await introContext.close()
+
   console.log('Hero checks passed.')
 })
