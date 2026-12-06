@@ -76,6 +76,18 @@ builds, and GitHub Actions must not be started without authorization.
 - The offline message should have space above it and an accent rail, without
   reserving that space when the message is empty.
 
+## Hero background and clock
+
+- The contour lines should run edge to edge behind the portrait, stay still under
+  reduced motion, fade in once the intro finishes, and disappear in forced-colors
+  mode and in print.
+- Moving the pointer across the lines should make them bend gently toward it; no
+  response is expected on touch screens.
+- Watch the header clock through a full city rotation: the comma and "IN" should
+  stay directly after each city name, with no gap and no scrolling of "IN".
+- Open the portrait's right-hand edge at wide sizes. There should be no visible
+  seam between the photo and the textured background.
+
 ## Simple content and print checks
 
 - Engineering focus should name the skills list. Contact profiles should be
