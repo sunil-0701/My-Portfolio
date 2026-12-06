@@ -67,7 +67,8 @@ not require client-side route rewrites.
 - Theme tokens, typography, and responsive rules: `src/index.css`.
 - Sharing metadata: `index.html`. Run `npm run og` to refresh the 1200 × 630
   `public/og.png`. The generator starts and closes its own server, waits for fonts
-  and the portrait, and captures the period in its visible state. Set `OG_URL`
+  and the portrait, and captures the period in its visible state with the live
+  clock time hidden. Set `OG_URL`
   only when you want to capture an already running site instead.
 
 The intro finishes automatically, has no skip button, and is remembered for the current tab session. Reduced
