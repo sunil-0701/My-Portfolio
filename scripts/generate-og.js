@@ -25,7 +25,7 @@ try {
   })
   await page.goto(targetURL, { waitUntil: 'networkidle0' })
 
-  await page.waitForFunction(() => !document.querySelector('[role="status"]'), {
+  await page.waitForFunction(() => !document.querySelector('[role="status"][aria-label="Loading"]'), {
     timeout: 15000,
   })
   await page.waitForFunction(() =>
