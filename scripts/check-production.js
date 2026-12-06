@@ -17,6 +17,10 @@ const load = async (directory, prefix = '') => {
 }
 await load(dist)
 
+const bundledScripts = [...files].filter(([key]) => key.endsWith('.js')).map(([, content]) => content.toString())
+assert.ok(bundledScripts.length > 0, 'The build must include JavaScript')
+assert.ok(bundledScripts.every((script) => !/dino/i.test(script)), 'The removed Dino game must not ship in the production bundle')
+
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' }
 let mount = '/'
 const server = createServer((request, response) => {
