@@ -33,6 +33,8 @@ try {
     [...document.querySelectorAll('h1, header, .hero-rail')].every((element) => getComputedStyle(element).opacity === '1'),
   )
   await page.$eval('img', (image) => image.decode())
+  // A static sharing image should not freeze the live clock at one moment.
+  await page.addStyleTag({ content: '.location-status time { visibility: hidden; }' })
 
   await page.screenshot({ path: OUT })
   console.log(`og image written to ${OUT}`)
