@@ -26,7 +26,7 @@ try {
 
   await page.setViewport({ width: 1366, height: 768 })
   await page.goto(url, { waitUntil: 'domcontentloaded' })
-  await page.waitForSelector('[role="status"]')
+  await page.waitForSelector('[role="status"][aria-label="Loading"]')
   assert.ok(await page.$eval('.hero-portrait', (element) => {
     const offset = new DOMMatrixReadOnly(getComputedStyle(element).transform).m42
     return offset >= element.offsetHeight - 1
@@ -38,7 +38,7 @@ try {
       !document.querySelector('main').closest('[inert]') &&
       offset > 0 && offset < portrait.offsetHeight - 1
   })
-  await page.waitForFunction(() => !document.querySelector('[role="status"]'))
+  await page.waitForFunction(() => !document.querySelector('[role="status"][aria-label="Loading"]'))
   await page.waitForFunction(() => getComputedStyle(document.querySelector('h1')).opacity === '1')
   await page.waitForFunction(() => {
     const style = getComputedStyle(document.querySelector('.hero-portrait'))
@@ -152,7 +152,7 @@ try {
 
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
   await page.reload({ waitUntil: 'domcontentloaded' })
-  await page.waitForFunction(() => !document.querySelector('[role="status"]'), { timeout: 2000 })
+  await page.waitForFunction(() => !document.querySelector('[role="status"][aria-label="Loading"]'), { timeout: 2000 })
   await page.waitForFunction(() => document.querySelector('.hero-role-track').textContent.includes('SOFTWARE ENGINEER'))
   assert.equal(await page.$eval('.name-period', (element) => getComputedStyle(element).opacity), '1')
   assert.equal(await page.$eval('.hero-portrait', (element) =>
